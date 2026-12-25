@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AiBeautyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\NotificationAdminController;
@@ -22,6 +23,12 @@ Route::get('/products/{id}/reviews', [ProductController::class, 'reviews']);
 
 Route::get('/offers', [OfferController::class, 'publicOffers']);
 Route::post('/coupons/validate', [OfferController::class, 'validateCoupon']);
+
+// Smart Beauty AI Suite (Server-side Gemini Interactions API)
+Route::post('/ai/skin-analyzer', [AiBeautyController::class, 'skinAnalyzer']);
+Route::post('/ai/beauty-advisor', [AiBeautyController::class, 'beautyAdvisor']);
+Route::post('/ai/recommendations', [AiBeautyController::class, 'recommendations']);
+Route::post('/ai/beauty-assistant', [AiBeautyController::class, 'beautyAssistant']);
 
 // Direct Guest Checkout + Authenticated Checkout (Sanctum optional inside controller)
 Route::post('/orders', [OrderController::class, 'store']);

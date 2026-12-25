@@ -92,7 +92,7 @@ class OfferController extends Controller
         }
 
         if ($subtotal < $coupon->min_order) {
-            return response()->json(['message' => "الحد الأدنى لاستخدام الكود {$coupon->code} هو {$coupon->min_order} ر.س."], 400);
+            return response()->json(['message' => "الحد الأدنى لاستخدام الكود {$coupon->code} هو {$coupon->min_order} ₪."], 400);
         }
         if ($eligibleSubtotal <= 0) {
             return response()->json(['message' => "هذا الكوبون مخصص لمستحضرات فئة \"{$coupon->category}\" فقط."], 400);

@@ -140,7 +140,7 @@ class OrderController extends Controller
                     $this->jsonError('كود الخصم غير صالح أو منتهي الصلاحية.', 400);
                 }
                 if ($subtotal < $coupon->min_order) {
-                    $this->jsonError("الحد الأدنى لاستخدام الكود {$coupon->code} هو {$coupon->min_order} ر.س.", 400);
+                    $this->jsonError("الحد الأدنى لاستخدام الكود {$coupon->code} هو {$coupon->min_order} ₪.", 400);
                 }
 
                 $eligibleSubtotal = $coupon->category === 'الكل'
@@ -201,7 +201,7 @@ class OrderController extends Controller
             if ($user) {
                 AureliaLogger::pushNotification(
                     "تم استلام طلبك #{$orderNumber}",
-                    "شكراً لاختيارك أوريليا. إجمالي الطلب {$total} ر.س ({$paymentLabel}) وحالته الآن: قيد المراجعة.",
+                    "شكراً لاختيارك أوريليا. إجمالي الطلب {$total} ₪ ({$paymentLabel}) وحالته الآن: قيد المراجعة.",
                     'order',
                     'user',
                     $user->id,
@@ -211,7 +211,7 @@ class OrderController extends Controller
             $orderKind = $user ? 'جديد' : 'مباشر (زائر)';
             AureliaLogger::pushNotification(
                 "طلب {$orderKind} #{$orderNumber}",
-                "قام {$customerName} بإتمام طلب بقيمة {$total} ر.س عبر {$paymentLabel}.",
+                "قام {$customerName} بإتمام طلب بقيمة {$total} ₪ عبر {$paymentLabel}.",
                 'order',
                 'role',
                 'manager',
@@ -220,7 +220,7 @@ class OrderController extends Controller
             AureliaLogger::recordActivity(
                 $user ? $user->name : "{$customerName} (زائر)",
                 $user ? $user->role : 'system',
-                "إنشاء طلب جديد #{$orderNumber} بقيمة {$total} ر.س ({$paymentLabel})"
+                "إنشاء طلب جديد #{$orderNumber} بقيمة {$total} ₪ ({$paymentLabel})"
             );
 
             return DB::table('orders')->where('id', $orderId)->first();

@@ -165,7 +165,7 @@ class ProductController extends Controller
 
         AureliaLogger::pushNotification(
             "منتج جديد: {$name}",
-            "أضيف حديثاً إلى قسم {$categoryName} بسعر {$price} ر.س.",
+            "أضيف حديثاً إلى قسم {$categoryName} بسعر {$price} ₪.",
             'promo',
             'all',
             '*',
